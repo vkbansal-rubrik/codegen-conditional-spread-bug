@@ -1,0 +1,5 @@
+node_modules/
+types.ts
+.npm
+*.log
+.DS_Store

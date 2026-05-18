@@ -1,0 +1,21 @@
+type Book {
+  id: ID!
+  title: String!
+}
+
+type Magazine {
+  id: ID!
+  issue: Int!
+}
+
+union Publication = Book | Magazine
+
+type Library {
+  id: ID!
+  name: String!
+  featured: Publication
+}
+
+type Query {
+  library(id: ID!): Library
+}

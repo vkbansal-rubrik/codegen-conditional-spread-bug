@@ -1,0 +1,33 @@
+# This document reproduces "TypeError: Unexpected type." from
+# @graphql-codegen/visitor-plugin-common@7.x in
+# @graphql-codegen/typescript-operations@6.x.
+#
+# Trigger: a fragment spread carries a conditional directive
+# (@include / @skip / @defer) AND the spread fragment's top-level
+# selection set contains an InlineFragment (... on X) or another
+# FragmentSpread (...Other).
+#
+# Workaround: restructure the fragment so its top-level selection set
+# contains only FIELD nodes (split type-narrowing inline fragments into
+# per-type helper fragments and spread each helper directly).
+
+fragment PublicationFragment on Publication {
+  ... on Book {
+    id
+    title
+  }
+  ... on Magazine {
+    id
+    issue
+  }
+}
+
+query Library($includeFeatured: Boolean!) {
+  library(id: "x") {
+    id
+    name
+    featured {
+      ...PublicationFragment @include(if: $includeFeatured)
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "codegen-conditional-spread-bug",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal reproduction: typescript-operations v6 throws 'Unexpected type.' for conditional fragment spread when the fragment's top-level selections contain inline fragments or fragment spreads.",
+  "scripts": {
+    "generate": "graphql-codegen --config ./codegen.ts",
+    "start": "graphql-codegen --watch --config ./codegen.ts",
+    "codegen": "graphql-codegen --config ./codegen.ts"
+  },
+  "dependencies": {
+    "@graphql-codegen/add": "^7.0.0",
+    "@graphql-codegen/cli": "^7.0.0",
+    "@graphql-codegen/typescript-operations": "^6.0.2",
+    "graphql": "^16.10.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
